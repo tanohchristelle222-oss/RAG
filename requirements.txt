@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic>=2
+ollama
+numpy
+pandas
+sentence-transformers
+matplotlib
+ipykernel
+httpx
