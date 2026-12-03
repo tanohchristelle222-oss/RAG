@@ -1,0 +1,333 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Givaudan AI API",
+    "description": "AI-powered fragrance recommendation system",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recommend": {
+      "post": {
+        "tags": [
+          "Recommendations"
+        ],
+        "summary": "Recommend",
+        "operationId": "recommend_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ExtractedCriteria": {
+        "properties": {
+          "characters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Characters"
+          },
+          "seasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Seasons"
+          },
+          "times_of_day": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Times Of Day"
+          },
+          "required_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Required Notes"
+          },
+          "excluded_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Excluded Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "characters",
+          "seasons",
+          "times_of_day",
+          "required_notes",
+          "excluded_notes"
+        ],
+        "title": "ExtractedCriteria"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PerfumeRecommendation": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "family": {
+            "type": "string",
+            "title": "Family"
+          },
+          "character": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Character"
+          },
+          "seasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Seasons"
+          },
+          "times_of_day": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Times Of Day"
+          },
+          "top_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top Notes"
+          },
+          "heart_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Heart Notes"
+          },
+          "base_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Base Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "family",
+          "character",
+          "seasons",
+          "times_of_day",
+          "top_notes",
+          "heart_notes",
+          "base_notes"
+        ],
+        "title": "PerfumeRecommendation"
+      },
+      "RecommendationRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Query",
+            "description": "Demande du client"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 5
+          },
+          "semantic_weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Semantic Weight",
+            "default": 0.4
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "RecommendationRequest"
+      },
+      "RecommendationResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "criteria": {
+            "$ref": "#/components/schemas/ExtractedCriteria"
+          },
+          "invalid_criteria": {
+            "$ref": "#/components/schemas/ExtractedCriteria"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/PerfumeRecommendation"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "execution_time": {
+            "type": "number",
+            "title": "Execution Time"
+          },
+          "total_execution_time": {
+            "type": "number",
+            "title": "Total Execution Time"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "criteria",
+          "invalid_criteria",
+          "recommendations",
+          "answer",
+          "execution_time",
+          "total_execution_time"
+        ],
+        "title": "RecommendationResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
