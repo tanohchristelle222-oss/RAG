@@ -1,21 +1,38 @@
-
-# Environnement virtuel
+# Environnement virtuel Python
 .venv/
 venv/
+env/
 
-# Cache Python
+# Fichiers temporaires Python
 __pycache__/
 *.pyc
-.pytest_cache/
-
-# Variables d'environnement et clés API
-.env
-.env.*
-!.env.example
+*.pyo
+*.pyd
 
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# IDE
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Configuration locale des IDE
 .vscode/
 .idea/
+.claude/
+
+# Cache des outils
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Fichier de dépendances sans extension
+/requirements-dev
